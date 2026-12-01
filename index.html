@@ -461,6 +461,43 @@ body {
 
 <body>
 
+  <!-- Overlay Pemberitahuan Maintenance di Tengah Layar -->
+<div id="overlayMaintenance" style="
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+">
+  <div style="
+    background-color: #ffffff;
+    color: #111111;
+    padding: 24px 20px;
+    border-radius: 14px;
+    text-align: center;
+    max-width: 340px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    border: 2px solid #e74c3c;
+  ">
+    <div style="font-size: 2rem; margin-bottom: 10px;">⚠️</div>
+    <h3 style="margin: 0 0 8px 0; font-size: 1.15rem; color: #e74c3c; font-weight: 800; line-height: 1.3;">
+      SEDANG TERJADI PERUBAHAN
+    </h3>
+    <p style="margin: 0; font-size: 0.9rem; color: #333333; font-weight: 600; line-height: 1.4;">
+      TIDAK DAPAT MEMILIH PRODUK HARAP TUNGGU
+    </p>
+  </div>
+</div>
+  
+
   <!-- Header Atas: Pencarian & Sosmed Sejajar -->
   <div class="top-header-container">
       <div class="sticky-search-container">
