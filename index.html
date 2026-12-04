@@ -381,12 +381,13 @@
       border-radius: 3px;
     }
 
-    .account-gallery img {
+        .account-gallery img {
       flex: 0 0 100%;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      max-height: 420px;
       height: auto;
-      object-fit: cover;
+      object-fit: contain;
+      background-color: #f8fafc;
       border-radius: 12px;
       border: 1.5px solid #dcdde1;
       scroll-snap-align: center;
@@ -792,7 +793,12 @@
             { tipe: "menu", nama: "TIER C - BAGUS+++", subItems: [] },
             { tipe: "menu", nama: "TIER D - MENENGAH", subItems: [] },
             { tipe: "menu", nama: "TIER E - KURANG BAGUS", subItems: [] },
-            { tipe: "menu", nama: "TIER F - SANGAT KURANG BAGUS", subItems: [] }
+            { tipe: "menu", nama: "TIER F - SANGAT KURANG BAGUS", subItems: [
+              {tipe: "akun",
+    nama: "AKUN ROBLOX #1 - 5K",
+    gambarList: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"],
+    link:"https://discord.gg/p6PJGQURg"}
+            ] }
           ]
         }
       ],
@@ -1066,55 +1072,60 @@
 
     // Fungsi khusus menampilkan pilihan Tier & info penjelasannya
     function tampilkanSubMenuTier(namaMenu, subItems) {
-      document.getElementById('popupTitle').innerText = "PILIH TIER:\n" + namaMenu;
-      const container = document.getElementById('submenuContainer');
-      const detailContainer = document.getElementById('accountDetailContainer');
+  const isMenuAkun = namaMenu.toLowerCase().includes('tier') || namaMenu.toLowerCase().includes('akun');
+  document.getElementById('popupTitle').innerText = (isMenuAkun ? "PILIH TIER:\n" : "PILIH PAKET:\n") + namaMenu;
 
-      detailContainer.style.display = 'none';
-      container.style.display = 'flex';
-      container.innerHTML = '';
+  const container = document.getElementById('submenuContainer');
+  const detailContainer = document.getElementById('accountDetailContainer');
 
-      let infoTierHTML = `
-        <div style="background: #f1f2f5; padding: 12px; border-radius: 10px; margin-bottom: 12px; text-align: left; font-size: 0.85rem; color: #333; line-height: 1.5; border: 1.5px solid #dcdde1; width: 100%;">
-          <strong style="color: var(--primary-blue);">INFORMASI TIER AKUN!</strong><br>
-          Silahkan pilih tier di bawah ini:<br><br>
-          <strong style="color: #111;">KETERANGAN TIER:</strong><br>
-          • <strong>A:</strong> SUPER SULTAN+++<br>
-          • <strong>B:</strong> SULTAN++<br>
-          • <strong>C:</strong> BAGUS+++<br>
-          • <strong>D:</strong> MENENGAH<br>
-          • <strong>E:</strong> KURANG BAGUS<br>
-          • <strong>F:</strong> SANGAT KURANG BAGUS
-        </div>
-      `;
-      container.innerHTML = infoTierHTML;
+  detailContainer.style.display = 'none';
+  container.style.display = 'flex';
+  container.innerHTML = '';
 
-      subItems.forEach(sub => {
-        const a = document.createElement('a');
-        a.className = 'submenu-item';
+  if (isMenuAkun) {
+    let infoTierHTML = `
+      <div style="background: #f1f2f5; padding: 12px; border-radius: 10px; margin-bottom: 12px; text-align: left; font-size: 0.85rem; color: #333; line-height: 1.5; border: 1.5px solid #dcdde1; width: 100%;">
+        <strong style="color: var(--primary-blue);">INFORMASI TIER AKUN!</strong><br>
+        Silahkan pilih tier di bawah ini:<br><br>
+        <strong style="color: #111;">KETERANGAN TIER:</strong><br>
+        • <strong>A:</strong> SUPER SULTAN+++<br>
+        • <strong>B:</strong> SULTAN++<br>
+        • <strong>C:</strong> BAGUS+++<br>
+        • <strong>D:</strong> MENENGAH<br>
+        • <strong>E:</strong> KURANG BAGUS<br>
+        • <strong>F:</strong> SANGAT KURANG BAGUS
+      </div>
+    `;
+    container.innerHTML = infoTierHTML;
+  }
 
-        if (sub.tipe === 'menu') {
-          a.href = "javascript:void(0)";
-          a.innerHTML = `<span>📂 ${sub.nama}</span> ➔`;
-          a.onclick = function() {
-            renderSubAkunContainer(sub.nama, sub.subItems, container);
-          };
-        } else if (sub.tipe === 'akun') {
-          a.href = "javascript:void(0)";
-          a.innerHTML = `<span>⭐ ${sub.nama}</span> ➔`;
-          a.onclick = function() {
-            tampilkanDetailAkun(sub);
-          };
-        } else {
-          a.href = sub.link || "#";
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.innerHTML = `<span>🛒 ${sub.nama}</span> ➔`;
-        }
+  subItems.forEach(sub => {
+    const a = document.createElement('a');
+    a.className = 'submenu-item';
 
-        container.appendChild(a);
-      });
+    if (sub.tipe === 'menu') {
+      a.href = "javascript:void(0)";
+      a.innerHTML = `<span>📂 ${sub.nama}</span> ➔`;
+      a.onclick = function() {
+        renderSubAkunContainer(sub.nama, sub.subItems, container);
+      };
+    } else if (sub.tipe === 'akun') {
+      a.href = "javascript:void(0)";
+      a.innerHTML = `<span>⭐ ${sub.nama}</span> ➔`;
+      a.onclick = function() {
+        tampilkanDetailAkun(sub);
+      };
+    } else {
+      a.href = sub.link || "#";
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.innerHTML = `<span>🛒 ${sub.nama}</span> ➔`;
     }
+
+    container.appendChild(a);
+  });
+}
+
 
     // Fungsi tambahan untuk merender list akun bernomor (#1, #2, dll)
     function renderSubAkunContainer(namaSubMenu, listAkun, containerElement) {
